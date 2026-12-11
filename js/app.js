@@ -2147,7 +2147,7 @@ function route(){
   $('#mbar').classList.toggle('hide',a==='kontakt');
   $$('#navList a').forEach(x=>x.classList.toggle('active',x.dataset.r===a));
   nav.classList.toggle('solid',['kontakt','impressum','datenschutz','konfigurator','rundgang'].includes(a));
-  $$('.segs a, .nav-dd > a, .segs-m a').forEach(x=>x.classList.toggle('on',x.dataset.seg===SEGOF(a)));
+  $$('.segs a, .nav-dd > .nav-dd-head > a, .segs-m a').forEach(x=>x.classList.toggle('on',x.dataset.seg===SEGOF(a,b)));
   $$('.nav-dd .dd-panel a').forEach(x=>x.classList.toggle('active',x.getAttribute('href')==='/'+(b?a+'/'+b:a)));
   if(typeof injectSubnav==='function')injectSubnav(a,b);
   setMenu(false);
@@ -2968,404 +2968,180 @@ P.referenz=(slug)=>{const r=REFS.find(x=>x.slug===slug);if(!r)return P.notfound(
   ${rest.length?`<div class="rgal n${rest.length}">${rest.map(k=>`<span class="hrow-img" data-zoom="${k}"><img src="${im(k)}" alt="${r.fam}, ${r.ort}" data-par></span>`).join('')}</div>`:''}
 </div></section>
 ${nextB('referenzen/'+next.slug,'Nächstes Projekt · '+next.ort,next.fam,next.video?'oposter':next.imgs[0])}`};
-/* ===== Version 3.3 (Ruhig · Reduziert · Strukturiert · GitHub Pages) ===== */
-const AREAS = [
-  {
-    seg: 'privat',
-    num: '01',
-    title: 'Privat',
-    subtitle: 'Haus bauen, aufstocken, wohnen.',
-    desc: 'Individuelle Holzhäuser, Bungalows, Blockhäuser und Aufstockungen – komplett aus unserer Halle in Furkern.',
-    img: 'modern',
-    alt: 'Modernes Esterbauer-Holzhaus mit Terrasse und Pool',
-    href: '/privat',
-    cta: 'Zum Bereich Privat',
-    links: [
-      ['/haeuser', 'Unsere Häuser'],
-      ['/weg-zum-haus', 'Ihr Weg zum Haus'],
-      ['/konfigurator', '3D-Konfigurator'],
-      ['/rundgang', 'Fotorundgang'],
-      ['/ablauf', 'Ablauf & GU']
-    ]
-  },
-  {
-    seg: 'architekten',
-    num: '02',
-    title: 'Architekten',
-    subtitle: 'Ihr Entwurf, in Holz gebaut.',
-    desc: 'Wir setzen Ihren bestehenden Entwurf um oder planen gemeinsam ab der ersten Skizze – auch im Holzhybridbau.',
-    img: 'r_duelger1',
-    alt: 'Individualhaus mit Glasfassade in Klosterneuburg',
-    href: '/architekten',
-    cta: 'Zum Bereich Architekten',
-    links: [
-      ['/architekten', 'Zusammenarbeit'],
-      ['/referenzen', 'Gebaute Referenzen'],
-      ['/ablauf', 'Ablauf & Vorfertigung'],
-      ['/holzbau-4-0', 'Holzhybrid & Aufstockung']
-    ]
-  },
-  {
-    seg: 'projekte',
-    num: '03',
-    title: 'Projekte',
-    subtitle: 'Wohnbau, Gewerbe & Holzbau 4.0.',
-    desc: 'Serielle Sanierung, Doppel- und Reihenhäuser, Firmengebäude und Modulbau – vorgefertigt und termingenau montiert.',
-    img: 'w_wand',
-    alt: 'Vorgefertigte Wandelemente in der Halle in Furkern',
-    href: '/projekte',
-    cta: 'Zum Bereich Projekte',
-    links: [
-      ['/holzbau-4-0', 'Holzbau 4.0'],
-      ['/haeuser/doppel-reihenhaus', 'Doppel- & Reihenhaus'],
-      ['/haeuser/firmengebaeude', 'Firmengebäude'],
-      ['/referenzen', 'Projekt-Referenzen']
-    ]
-  }
-];
-
-const SUBNAVS = {
-  privat: {
-    label: 'Privat',
-    items: [
-      ['/privat', 'Übersicht'],
-      ['/haeuser', 'Unsere Häuser'],
-      ['/weg-zum-haus', 'Ihr Weg zum Haus'],
-      ['/konfigurator', '3D-Konfigurator'],
-      ['/rundgang', 'Fotorundgang'],
-      ['/ablauf', 'Ablauf & GU']
-    ]
-  },
-  architekten: {
-    label: 'Architekten',
-    items: [
-      ['/architekten', 'Übersicht'],
-      ['/referenzen', 'Referenzen'],
-      ['/ablauf', 'Ablauf & Vorfertigung'],
-      ['/holzbau-4-0', 'Holzbau 4.0']
-    ]
-  },
-  projekte: {
-    label: 'Projekte',
-    items: [
-      ['/projekte', 'Übersicht'],
-      ['/holzbau-4-0', 'Holzbau 4.0'],
-      ['/haeuser/doppel-reihenhaus', 'Doppel- & Reihenhaus'],
-      ['/haeuser/firmengebaeude', 'Firmengebäude'],
-      ['/referenzen', 'Referenzen']
-    ]
-  },
-  unternehmen: {
-    label: 'Unternehmen',
-    items: [
-      ['/ueber-uns', 'Über uns'],
-      ['/referenzen', 'Referenzen'],
-      ['/jobs', 'Jobs'],
-      ['/kontakt', 'Kontakt']
-    ]
-  }
-};
-
-const SEGOF = (a, b) => {
-  if (a === 'haeuser' && (b === 'doppel-reihenhaus' || b === 'firmengebaeude')) return 'projekte';
-  if (['privat', 'haeuser', 'weg-zum-haus', 'konfigurator', 'rundgang', 'ablauf'].includes(a)) return 'privat';
-  if (a === 'architekten') return 'architekten';
-  if (['projekte', 'holzbau-4-0'].includes(a)) return 'projekte';
-  if (['ueber-uns', 'referenzen', 'jobs', 'kontakt'].includes(a)) return 'unternehmen';
-  return '';
-};
-
-function injectSubnav(a, b) {
-  if (!a || a === 'home' || a === 'impressum' || a === 'datenschutz') return;
-  const seg = SEGOF(a, b);
-  const cfg = SUBNAVS[seg];
-  if (!cfg) return;
-  const curPath = '/' + (b ? a + '/' + b : a);
-  const bar = document.createElement('div');
-  bar.className = 'subbar';
-  bar.setAttribute('role', 'navigation');
-  bar.setAttribute('aria-label', 'Unterpunkte ' + cfg.label);
-  bar.innerHTML = `<div class="wrap subbar-in"><span class="subbar-lbl">${cfg.label}</span><div class="subbar-links">${cfg.items.map(([href, label]) => {
-    const active = curPath === href || (href === '/haeuser' && a === 'haeuser' && b && seg === 'privat') || (href === '/referenzen' && a === 'referenzen');
-    return `<a href="${href}"${active ? ' class="on" aria-current="page"' : ''}>${label}</a>`;
-  }).join('')}</div></div>`;
-  const ph = app.querySelector('.phero');
-  if (ph) ph.insertAdjacentElement('afterend', bar);
-  else app.insertAdjacentElement('afterbegin', bar);
-}
-
-P.home = () => `
-<section class="calm-hero" id="top">
-  <div class="wrap calm-hero-grid">
-    <div class="calm-hero-copy">
-      <div class="calm-claim-row">
-        <span class="claim calm-claim" aria-label="Zuhause dahoam">Zuhause <em>dahoam</em></span>
-      </div>
-      <h1 class="calm-h1">Holzbau aus Moosdorf –<br><em>ruhig geplant, präzise gebaut.</em></h1>
-      <p class="calm-lead">Vom Einfamilienhaus über Architektenentwürfe bis zum mehrgeschoßigen Holzbau: Wir fertigen wettergeschützt in unserer Halle in Furkern und montieren termingenau in Salzburg, Oberösterreich und Bayern.</p>
-      <div class="calm-actions">
-        <a class="btn solid" href="#bereiche" data-scrollto="bereiche">Bereiche entdecken ${arr}</a>
-        <a class="btn ghost-light" href="/kontakt" data-want="Erstgespräch">Erstgespräch anfragen</a>
-      </div>
-      <p class="calm-motto">Wächst nach. Hält warm. Bleibt. · Familienbetrieb seit 1992 · FSC-zertifiziert</p>
-    </div>
-    <figure class="calm-hero-media">
-      <img src="${im('modern')}" alt="Modernes Esterbauer-Holzhaus mit Terrasse und Pool" fetchpriority="high">
-    </figure>
-  </div>
-</section>
-
-<section class="section light calm-areas" id="bereiche">
-  <div class="wrap">
-    <div class="calm-sec-head">
-      <div>
-        <span class="eyebrow">Drei Bereiche · Klare Struktur</span>
-        <h2 class="h-l">Wobei dürfen wir Sie <em>begleiten?</em></h2>
-      </div>
-      <p class="lead mute">Wählen Sie Ihren Einstieg oder springen Sie direkt zu einem Unterpunkt.</p>
-    </div>
-    <div class="area-grid">
-      ${AREAS.map(ar => `
-        <article class="area-card">
-          <a class="area-img" href="${ar.href}">
-            <img src="${im(ar.img)}" alt="${ar.alt}">
-            <span class="area-num">${ar.num} / 03</span>
-          </a>
-          <div class="area-body">
-            <span class="area-sub">${ar.subtitle}</span>
-            <h3><a href="${ar.href}">${ar.title}</a></h3>
-            <p>${ar.desc}</p>
-            <ul class="area-links" aria-label="Unterpunkte ${ar.title}">
-              ${ar.links.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}
-            </ul>
-            <a class="area-cta" href="${ar.href}">${ar.cta} ${arr}</a>
-          </div>
-        </article>
-      `).join('')}
-    </div>
-  </div>
-</section>
-
-<section class="section calm-statement">
-  <div class="wrap calm-stmt-grid">
-    <div class="calm-stmt-copy">
-      <span class="eyebrow">Unser Maßstab</span>
-      <blockquote>„Wir bauen ausschließlich Gebäude, in denen wir selbst gerne leben und arbeiten würden. Aus Holz, das im Sommer kühl hält und im Winter warm. Zu Preisen, die ein Holzhaus nicht zum Luxus machen, sondern zur Selbstverständlichkeit.“</blockquote>
-      <div class="sig">
-        <img src="${im('kh')}" alt="Karl-Heinz Esterbauer">
-        <span><b>Karl-Heinz Esterbauer</b>Gründer und Geschäftsführer</span>
-      </div>
-    </div>
-    <div class="calm-facts-grid">
-      <div class="cf-item"><small>Montage bis zum Dach</small><b>1 Woche</b><span>beim viergeschoßigen Mehrparteienhaus in Oberndorf</span></div>
-      <div class="cf-item"><small>Familienbetrieb seit</small><b>1992</b><span>am Standort Furkern in Moosdorf</span></div>
-      <div class="cf-item"><small>Im Team</small><b>25</b><span>Mitarbeiterinnen und Mitarbeiter in Planung, Halle &amp; Montage</span></div>
-      <div class="cf-item"><small>FSC-zertifiziert seit</small><b>2006</b><span>als erster Holzbaubetrieb Europas, WWF Panda-Award</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section light calm-refs-sec">
-  <div class="wrap">
-    <div class="calm-sec-head">
-      <div>
-        <span class="eyebrow">Ausgewählte Referenzen</span>
-        <h2 class="h-l">Gebaut, übergeben, <em>bezogen.</em></h2>
-      </div>
-      <a class="btn" href="/referenzen">Alle Referenzen ${arr}</a>
-    </div>
-    <div class="calm-ref-grid">
-      ${REFS.filter(r => r.imgs.length).slice(0, 3).map(r => `
-        <a class="calm-ref-card" href="/referenzen/${r.slug}">
-          <span class="calm-ref-img"><img src="${im(r.imgs[0])}" alt="${r.fam}, ${r.ort}"></span>
-          <span class="calm-ref-meta">${r.typ} · ${r.ort}</span>
-          <strong>${r.fam}</strong>
-        </a>
-      `).join('')}
-    </div>
-  </div>
-</section>
-
-<section class="section light s-voices calm-voices">
-  <div class="wrap">
-    <span class="eyebrow">Was Bauherren sagen</span>
-    <div class="vo" data-voices aria-live="polite">${TESTI.map(([t, a], i) => `<figure class="${i ? '' : 'on'}"><blockquote>„${t}“</blockquote><figcaption>${a}</figcaption></figure>`).join('')}</div>
-    <div class="vo-nav"><button type="button" data-vo="-1" aria-label="Vorherige Stimme">${arr}</button><span class="vo-c">01 / 0${TESTI.length}</span><button type="button" data-vo="1" aria-label="Nächste Stimme">${arr}</button><i class="vo-bar"><i></i></i></div>
-  </div>
-</section>
-
+/* ===== Version 3: Einstieg mit drei Bereichen, Architekten, Projekte ===== */
+const GATE=[['privat','Privat','Haus bauen, aufstocken, wohnen.','modern','Modernes Esterbauer-Holzhaus mit Terrasse und Pool','Häuser · Ihr Weg · 3D-Konfigurator · Rundgang'],['architekten','Architekten','Ihr Entwurf, in Holz gebaut.','r_duelger1','Individualhaus mit Glasfassade in Klosterneuburg','Zusammenarbeit · Referenzen · Holzhybrid'],['projekte','Projekte','Wohnbau, Gewerbe und Holzbau 4.0.','dop3','Doppelhäuser in Holzbauweise','Holzbau 4.0 · Doppelhaus · Firmengebäude']];
+P.home=()=>`<section class="s-mask s-open" data-scene id="top"><div class="pin">
+  <div class="mk-img tri">${GATE.map(([h,t,x,k,alt,subs],i)=>`<a class="tp" href="/${h}"><img data-full src="${im(k)}" alt="${alt}" fetchpriority="high"><span class="tp-t"><i>0${i+1} / 03</i><b>${t}</b><em>${x}</em><small class="tp-sub">${subs}</small><u class="gt-go">Bereich öffnen ${arr}</u></span></a>`).join('')}</div>
+  <svg class="mk-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="mkMtop" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="9600" height="8900"><rect x="-4000" y="-4000" width="9600" height="8900" fill="#fff"/><g class="mk-g"><text x="800" y="590" text-anchor="middle" font-size="520" fill="#000" data-ch="2">Holz.</text></g></mask></defs><rect x="-4000" y="-4000" width="9600" height="8900" fill="#363d37" mask="url(#mkMtop)"/></svg>
+  <div class="mk-pre wrap"><h1 class="claim" data-nosplit aria-label="Zuhause dahoam">Zuhause <em>dahoam</em></h1><span class="mk-r">Wächst nach. Hält warm. Bleibt.</span></div>
+</div></section>
+${maskScene({id:'mk-architekten',word:'Plan.',ch:1,img:'r_duelger1',alt:'Individualhaus mit Fachwerkträgern und Glasfassade in Klosterneuburg',pre:'02 / 03 · Für Architektinnen und Architekten',r:'Ihr Entwurf. Unsere Halle.',eb:'Architekten · Planung und Umsetzung',h:'Ihr Entwurf, <em>in Holz gebaut.</em>',p:'Wir planen von Null – oder setzen Ihren bestehenden Entwurf um. Holz kombiniert mit Glas, Beton oder Stahl, wo es Sinn ergibt.',href:'architekten',btn:'Zum Bereich Architekten'})}
+${maskScene({id:'mk-projekte',word:'Serie.',ch:3,fs:440,img:'w_wand',alt:'Vorgefertigte Wandelemente mit eingebauten Fenstern in der Halle in Furkern',pre:'03 / 03 · Für Bauträger, Gemeinden und Gewerbe',r:'Vorgefertigt. Termingenau. In Serie.',eb:'Projekte · Holzbau 4.0',h:'Vorfertigung, <em>größer gedacht.</em>',p:'Serielle Sanierung, Holzhybrid, Aufstockung, Modulbau: Was wir für Einfamilienhäuser tun, skalieren wir auf Bestand, Städtebau und Gewerbe.',href:'projekte',btn:'Zum Bereich Projekte'})}
+${SAY()}
+${FACTS()}
+<section class="section light s-voices"><div class="wrap">
+  <span class="eyebrow">Was Bauherren sagen</span>
+  <div class="vo" data-voices aria-live="polite">${TESTI.map(([t,a],i)=>`<figure class="${i?'':'on'}"><blockquote>„${t}“</blockquote><figcaption>${a}</figcaption></figure>`).join('')}</div>
+  <div class="vo-nav"><button type="button" data-vo="-1" aria-label="Vorherige Stimme">${arr}</button><span class="vo-c">01 / 0${TESTI.length}</span><button type="button" data-vo="1" aria-label="Nächste Stimme">${arr}</button><i class="vo-bar"><i></i></i></div>
+</div></section>
 ${ctaBlock(true)}`;
-
-document.addEventListener('click', e => {
-  const sc = e.target.closest && e.target.closest('[data-scrollto]');
-  if (sc) {
-    const el = document.getElementById(sc.dataset.scrollto);
-    if (el) {
-      e.preventDefault();
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    return;
-  }
-  const j = e.target.closest && e.target.closest('[data-jump]');
-  if (j) {
-    const el = document.getElementById(j.dataset.jump);
-    if (el) {
-      e.preventDefault();
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-});
-
-const segRow = (k, ey, t, alt, x, i, n, href, btn) => `<div class="hrow st${i % 2 ? ' rev' : ''}"><span class="hrow-img" data-zoom="${k}"><img src="${im(k)}" alt="${alt}"></span><div class="hrow-t"><span class="n">0${i + 1} <i>/ 0${n}</i></span><span class="k">${ey}</span><h3 class="t">${t}</h3><p class="p">${x}</p>${href ? `<a class="btn" href="/${href}">${btn} ${arr}</a>` : ''}</div></div>`;
-
-const refStrip = (list, ey, h) => `<section class="section s-refs"><div class="wrap refs-head"><div><span class="eyebrow">${ey}</span><h2 class="h-l">${h}</h2></div><div><a class="btn" href="/referenzen">Alle Referenzen ${arr}</a></div></div>
-  <div class="refs-strip" data-drag tabindex="0" role="region" aria-label="Referenzprojekte, seitlich scrollbar">${list.map((r, i) => `<a class="rf" href="/referenzen/${r.slug}" draggable="false"><span class="rf-img"><img src="${im(r.video ? 'oposter' : r.imgs[0])}" alt="${r.fam}, ${r.ort}" draggable="false"></span><span class="rf-k">0${i + 1}${r.fam === r.typ ? '' : ' · ' + r.typ}</span><span class="rf-t">${r.fam}</span><span class="rf-o">${r.ort}</span></a>`).join('')}<a class="rf rf-end" href="/referenzen"><span class="rf-t">Alle <em>Referenzen</em></span><span class="nxt-go">${arr}</span></a></div></section>`;
-
-P.architekten = () => `${phero('r_duelger1', '<span>Architekten</span>', 'Ihr Entwurf, <em>in Holz gebaut.</em>', 'Wir planen von Null – oder setzen Ihren bestehenden Entwurf um. Holz kombiniert mit Glas, Beton oder Stahl, wo es Sinn ergibt.')}
+document.addEventListener('click',e=>{const j=e.target.closest&&e.target.closest('[data-jump]');if(!j)return;const el=document.getElementById(j.dataset.jump);if(!el)return;e.preventDefault();const y=el.getBoundingClientRect().top+scrollY+innerHeight*.15;(typeof lenis!=='undefined'&&lenis)?lenis.scrollTo(y,{duration:1.8}):scrollTo({top:y,behavior:'smooth'})});
+const segRow=(k,ey,t,alt,x,i,n,href,btn)=>`<div class="hrow st${i%2?' rev':''}"><span class="hrow-img" data-zoom="${k}"><img src="${im(k)}" alt="${alt}" data-par></span><div class="hrow-t"><span class="n">0${i+1} <i>/ 0${n}</i></span><span class="k">${ey}</span><h3 class="t" data-split>${t}</h3><p class="p">${x}</p>${href?`<a class="btn" href="/${href}">${btn} ${arr}</a>`:''}</div></div>`;
+const refStrip=(list,ey,h)=>`<section class="section s-refs"><div class="wrap refs-head"><div><span class="eyebrow">${ey}</span><h2 class="h-l">${h}</h2></div><div><a class="btn" href="/referenzen">Alle Referenzen ${arr}</a></div></div>
+  <div class="refs-strip" data-drag tabindex="0" role="region" aria-label="Referenzprojekte, seitlich scrollbar">${list.map((r,i)=>`<a class="rf" href="/referenzen/${r.slug}" draggable="false"><span class="rf-img"><img src="${im(r.video?'oposter':r.imgs[0])}" alt="${r.fam}, ${r.ort}" draggable="false"></span><span class="rf-k">0${i+1} ${r.fam===r.typ?'':' · '+r.typ}</span><span class="rf-t">${r.fam}</span><span class="rf-o">${r.ort}</span></a>`).join('')}<a class="rf rf-end" href="/referenzen"><span class="rf-t">Alle <em>Referenzen</em></span><span class="nxt-go">${arr}</span></a></div></section>`;
+P.architekten=()=>`${phero('r_duelger1','<span>Architekten</span>','Ihr Entwurf, <em>in Holz gebaut.</em>','Wir planen von Null – oder setzen Ihren bestehenden Entwurf um. Holz kombiniert mit Glas, Beton oder Stahl, wo es Sinn ergibt.')}
 <section class="section light"><div class="wrap">
-  <div class="grid2" style="align-items:end;margin-bottom:clamp(28px,4vw,56px)"><div><span class="eyebrow">Zusammenarbeit</span><h2 class="h-l">Was wir für Planer <em>übernehmen.</em></h2></div><p class="lead mute">Sie entwerfen, wir bauen. Unsere Elemente kommen fertig aus der Halle in Furkern und stehen termingenau auf der Baustelle.</p></div>
+  <div class="grid2" style="align-items:end;margin-bottom:clamp(36px,5vw,80px)"><div class="reveal"><span class="eyebrow">Zusammenarbeit</span><h2 class="h-l">Was wir für Planer <em>übernehmen.</em></h2></div><p class="lead mute reveal">Sie entwerfen, wir bauen. Unsere Elemente kommen fertig aus der Halle in Furkern und stehen termingenau auf der Baustelle.</p></div>
   <ul class="pts big">
-    <li><b>Umsetzung Ihres Entwurfs</b><span>Planung im Haus oder Umsetzung Ihres bestehenden Entwurfs – mit einem Architekten Ihrer Wahl.</span></li>
-    <li><b>Ein Ansprechpartner</b><span>Von der ersten Skizze bis zum Einreichplan steht eine Person an Ihrer Seite.</span></li>
-    <li><b>Alle Materialien</b><span>Holz kombiniert mit Glas, Beton oder Stahl. Holzhybrid, wo die Statik es verlangt.</span></li>
-    <li><b>Vorfertigung in Furkern</b><span>Wand-, Decken- und Dachelemente entstehen wettergeschützt, samt Dämmung, Fenstern und Fassade.</span></li>
-    <li><b>Termintreue</b><span>Termingenaue Lieferung, kurze Montage- und Bauzeiten.</span></li>
-    <li><b>FSC-zertifiziert seit 2006</b><span>Als erster Holzbaubetrieb Europas, ausgezeichnet mit dem WWF Panda-Award.</span></li>
+    <li class="b-up"><b>Umsetzung Ihres Entwurfs</b><span>Planung im Haus oder Umsetzung Ihres bestehenden Entwurfs – mit einem Architekten Ihrer Wahl.</span></li>
+    <li class="b-up"><b>Ein Ansprechpartner</b><span>Von der ersten Skizze bis zum Einreichplan steht eine Person an Ihrer Seite.</span></li>
+    <li class="b-up"><b>Alle Materialien</b><span>Holz kombiniert mit Glas, Beton oder Stahl. Holzhybrid, wo die Statik es verlangt.</span></li>
+    <li class="b-up"><b>Vorfertigung in Furkern</b><span>Wand-, Decken- und Dachelemente entstehen wettergeschützt, samt Dämmung, Fenstern und Fassade.</span></li>
+    <li class="b-up"><b>Termintreue</b><span>Termingenaue Lieferung, kurze Montage- und Bauzeiten.</span></li>
+    <li class="b-up"><b>FSC-zertifiziert seit 2006</b><span>Als erster Holzbaubetrieb Europas, ausgezeichnet mit dem WWF Panda-Award.</span></li>
   </ul>
 </div></section>
 <section class="section light s-show"><div class="wrap">
-  ${segRow('indi2', 'Individualhaus', 'Individuell heißt bei uns <em>wirklich individuell.</em>', 'Individuell geplantes Esterbauer-Holzhaus', 'Vom sechs Meter hohen Wohnzimmer in Klosterneuburg bis zum Blockhaus-Aufbau auf einem Altbau in Berndorf: Wir planen konsequent nach den Vorstellungen der Bauherren – gemeinsam mit unserem erfahrenen Architekten oder mit einem Architekten ihrer Wahl.', 0, 3, 'haeuser/individualhaus', 'Individualhaus ansehen')}
-  ${segRow('h40_2', 'Holzhybridbau', 'Das Beste <em>aus zwei Welten.</em>', 'Holzhybrid-Bürogebäude', 'Eine wirtschaftliche, bewährte Tragstruktur aus Beton und Stahl, gepaart mit einer hochwärmedämmenden, platzsparenden und ökologischen Gebäudehülle aus Holz.', 1, 3, 'holzbau-4-0', 'Holzbau 4.0 ansehen')}
-  ${segRow('h40_5', 'Aufstockung &amp; Nachverdichtung', 'Räume <em>effizient nutzen.</em>', 'Aufstockung in Holzbauweise', 'Bestehende Flächen werden erweitert und verdichtet, wo öffentlicher Raum knapp ist – ohne zusätzliche Flächen zu versiegeln, flexibel, schnell und mit geringer Umweltbelastung.', 2, 3, 'kontakt', 'Aufstockung anfragen')}
+  ${segRow('indi2','Individualhaus','Individuell heißt bei uns <em>wirklich individuell.</em>','Individuell geplantes Esterbauer-Holzhaus','Vom sechs Meter hohen Wohnzimmer in Klosterneuburg bis zum Blockhaus-Aufbau auf einem Altbau in Berndorf: Wir planen konsequent nach den Vorstellungen der Bauherren – gemeinsam mit unserem erfahrenen Architekten oder mit einem Architekten ihrer Wahl.',0,3,'haeuser/individualhaus','Individualhaus ansehen')}
+  ${segRow('h40_2','Holzhybridbau','Das Beste <em>aus zwei Welten.</em>','Holzhybrid-Bürogebäude','Eine wirtschaftliche, bewährte Tragstruktur aus Beton und Stahl, gepaart mit einer hochwärmedämmenden, platzsparenden und ökologischen Gebäudehülle aus Holz.',1,3,'holzbau-4-0','Holzbau 4.0 ansehen')}
+  ${segRow('h40_5','Aufstockung &amp; Nachverdichtung','Räume <em>effizient nutzen.</em>','Aufstockung in Holzbauweise','Bestehende Flächen werden erweitert und verdichtet, wo öffentlicher Raum knapp ist – ohne zusätzliche Flächen zu versiegeln, flexibel, schnell und mit geringer Umweltbelastung.',2,3,'kontakt','Aufstockung anfragen')}
 </div></section>
 ${railSection()}
-${refStrip(REFS.filter(r => r.imgs.length).slice(0, 6), 'Gebaute Entwürfe', 'Vom Plan <em>zum Haus.</em>')}
+${refStrip(REFS.filter(r=>r.imgs.length).slice(0,6),'Gebaute Entwürfe','Vom Plan <em>zum Haus.</em>')}
 ${FACTS()}
-${ctaBlock(true)}${nextB('projekte', 'Nächster Bereich', 'Projekte', 'dop3')}`;
-
-const PROJ = [
-  ['holzbau-4-0', 'Serielle Sanierung', 'Holzbau 4.0', 'h40_3'],
-  ['holzbau-4-0', 'Holzhybridbau', 'Holzbau 4.0', 'h40_2'],
-  ['holzbau-4-0', 'Aufstockung &amp; Nachverdichtung', 'Holzbau 4.0', 'h40_5'],
-  ['holzbau-4-0', 'Modulbauweise', 'Holzbau 4.0', 'w_wand'],
-  ['haeuser/doppel-reihenhaus', 'Doppel- &amp; Reihenhäuser', 'Wohnbau', 'dop3'],
-  ['haeuser/firmengebaeude', 'Firmen- &amp; Funktionsgebäude', 'Gewerbe', 'furkern']
-];
-
-P.projekte = () => `${phero('w_wand', '<span>Projekte</span>', 'Vorfertigung, <em>größer gedacht.</em>', 'Serielle Sanierung, Holzhybrid, Aufstockung, Modulbau: Was wir seit Jahren für Einfamilienhäuser tun, skalieren wir auf Bestand, Städtebau und Gewerbe.')}
+${ctaBlock(true)}${nextB('projekte','Nächster Bereich','Projekte','dop3')}`;
+const PROJ=[['holzbau-4-0','Serielle Sanierung','Holzbau 4.0','h40_3'],['holzbau-4-0','Holzhybridbau','Holzbau 4.0','h40_2'],['holzbau-4-0','Aufstockung &amp; Nachverdichtung','Holzbau 4.0','h40_5'],['holzbau-4-0','Modulbauweise','Holzbau 4.0','w_wand'],['haeuser/doppel-reihenhaus','Doppel- &amp; Reihenhäuser','Wohnbau','dop3'],['haeuser/firmengebaeude','Firmen- &amp; Funktionsgebäude','Gewerbe','furkern']];
+P.projekte=()=>`${phero('w_wand','<span>Projekte</span>','Vorfertigung, <em>größer gedacht.</em>','Serielle Sanierung, Holzhybrid, Aufstockung, Modulbau: Was wir seit Jahren für Einfamilienhäuser tun, skalieren wir auf Bestand, Städtebau und Gewerbe.')}
 <section class="section s-idx"><div class="wrap">
-  <div class="idx-head"><div><span class="eyebrow">Unsere Felder</span><h2 class="h-l">Sechs Wege <em>zum Projekt.</em></h2></div><p class="lead mute">Vom Bestand bis zum Neubaugebiet: geplant, in Furkern vorgefertigt und termingenau montiert.</p></div>
-  <ul class="idx">${PROJ.map(([h, t, g, k], i) => `<li><a href="/${h}" data-prev="${k}"><span class="n">0${i + 1}</span><span class="t">${t}</span><span class="g">${g}</span><span class="m"><img src="${im(k)}" alt=""></span>${arr}</a></li>`).join('')}</ul>
-</div></section>
-<section class="s-chap"><div class="pin">
-  <article class="ch c1"><div class="ch-bg"><img data-full src="${im('dop3')}" alt="Doppelhäuser in Holzriegelbauweise"></div><div class="ch-t wrap"><span class="ch-n">01</span><div><h2>14 Doppelhaushälften <em>in Palting.</em></h2><p>Ein ganzes Neubaugebiet in Holzriegelbauweise, schlüsselfertig übergeben. Serielle Fertigung, individuelle Ausbaustufen.</p></div></div></article>
-  <article class="ch c2"><div class="ch-bg"><video muted loop playsinline preload="metadata" poster="media/oposter_c.webp" src="${innerWidth < 760 ? 'media/oberndorf_cs.mp4' : 'media/oberndorf_c.mp4'}" aria-label="Film: Montage des Mehrparteienhauses in Oberndorf"></video></div><div class="ch-t wrap"><span class="ch-n">02</span><div><h2>Vier Geschoße, <em>eine Woche.</em></h2><p>Der Lkw liefert termingenau, der Kran versetzt die Elemente. In Oberndorf stand der Holzbau des Mehrparteienhauses nach einer Woche bis zum Dach.</p></div></div></article>
-  <article class="ch c3"><div class="ch-bg"><img data-full src="${im('furkern')}" alt="Standort Furkern bei Nacht"></div><div class="ch-t wrap"><span class="ch-n">03</span><div><h2>Unser eigener <em>Standort.</em></h2><p>Halle, Planung und Büro unter einem Dach, das wir selbst in Holz gebaut haben. Große Spannweiten sind in Holz schnell und wirtschaftlich realisierbar.</p><a class="btn solid" href="/kontakt">Projekt anfragen ${arr}</a></div></div></article>
+  <div class="idx-head"><div><span class="eyebrow">Unsere Felder</span><h2 class="h-l">Sechs Wege <em>zum Projekt.</em></h2></div><p class="lead mute b-up">Vom Bestand bis zum Neubaugebiet: geplant, in Furkern vorgefertigt und termingenau montiert.</p></div>
+  <ul class="idx">${PROJ.map(([h,t,g,k],i)=>`<li><a href="/${h}" data-prev="${k}"><span class="n">0${i+1}</span><span class="t">${t}</span><span class="g">${g}</span><span class="m"><img src="${im(k)}" alt=""></span>${arr}</a></li>`).join('')}</ul>
+</div><div class="idx-prev" aria-hidden="true">${[...new Set(PROJ.map(p=>p[3]))].map(k=>`<img src="${im(k)}" data-k="${k}" alt="">`).join('')}</div></section>
+<section class="s-chap" data-scene><div class="pin">
+  <article class="ch c1"><div class="ch-bg"><img data-full src="${im('dop3')}" alt="Doppelhäuser in Holzriegelbauweise"></div><div class="ch-t wrap"><span class="ch-n">01</span><div><h2 data-nosplit>14 Doppelhaushälften <em>in Palting.</em></h2><p>Ein ganzes Neubaugebiet in Holzriegelbauweise, schlüsselfertig übergeben. Serielle Fertigung, individuelle Ausbaustufen.</p></div></div></article>
+  <article class="ch c2"><div class="ch-bg"><video muted loop playsinline preload="none" poster="media/oposter_c.webp" data-src="${innerWidth<760?'media/oberndorf_cs.mp4':'media/oberndorf_c.mp4'}" aria-label="Film: Montage des Mehrparteienhauses in Oberndorf"></video></div><div class="ch-t wrap"><span class="ch-n">02</span><div><h2 data-nosplit>Vier Geschoße, <em>eine Woche.</em></h2><p>Der Lkw liefert termingenau, der Kran versetzt die Elemente. In Oberndorf stand der Holzbau des Mehrparteienhauses nach einer Woche bis zum Dach.</p></div></div></article>
+  <article class="ch c3"><div class="ch-bg"><img data-full src="${im('furkern')}" alt="Standort Furkern bei Nacht"></div><div class="ch-t wrap"><span class="ch-n">03</span><div><h2 data-nosplit>Unser eigener <em>Standort.</em></h2><p>Halle, Planung und Büro unter einem Dach, das wir selbst in Holz gebaut haben. Große Spannweiten sind in Holz schnell und wirtschaftlich realisierbar.</p><a class="btn solid" href="/kontakt">Projekt anfragen ${arr}</a></div></div></article>
+  <div class="ch-prog" aria-hidden="true"><i></i><i></i><i></i></div>
 </div></section>
 ${railSection()}
-${refStrip(REFS.filter(r => r.video || /Doppel|Mehr|Wohn|Gewerb|Firm/i.test(r.typ)).concat(REFS.filter(r => r.imgs.length && !/Doppel|Mehr|Wohn|Gewerb|Firm/i.test(r.typ))).slice(0, 6), 'Referenzen', 'Gebaut, übergeben, <em>bezogen.</em>')}
-${ctaBlock(true)}${nextB('architekten', 'Nächster Bereich', 'Architekten', 'r_duelger1')}`;
-
-/* ===================== RUHIGER BETRIEB: Keine Scroll-Tricks, kein Vorhang, kein Preloader ===================== */
-const go0 = go;
-const goB = path => {
-  closeAllDropdowns();
-  go0(path);
+${refStrip(REFS.filter(r=>r.video||/Doppel|Mehr|Wohn|Gewerb|Firm/i.test(r.typ)).concat(REFS.filter(r=>r.imgs.length&&!/Doppel|Mehr|Wohn|Gewerb|Firm/i.test(r.typ))).slice(0,6),'Referenzen','Gebaut, übergeben, <em>bezogen.</em>')}
+${ctaBlock(true)}${nextB('architekten','Nächster Bereich','Architekten','r_duelger1')}`;
+const SUBNAVS={
+  privat:{label:'Privat',items:[['/privat','Übersicht'],['/haeuser','Unsere Häuser'],['/weg-zum-haus','Ihr Weg zum Haus'],['/konfigurator','3D-Konfigurator'],['/rundgang','Fotorundgang'],['/ablauf','Ablauf & GU']]},
+  architekten:{label:'Architekten',items:[['/architekten','Übersicht'],['/referenzen','Referenzen'],['/ablauf','Ablauf & Vorfertigung'],['/holzbau-4-0','Holzbau 4.0']]},
+  projekte:{label:'Projekte',items:[['/projekte','Übersicht'],['/holzbau-4-0','Holzbau 4.0'],['/haeuser/doppel-reihenhaus','Doppel- & Reihenhaus'],['/haeuser/firmengebaeude','Firmengebäude'],['/referenzen','Referenzen']]},
+  unternehmen:{label:'Unternehmen',items:[['/ueber-uns','Über uns'],['/referenzen','Referenzen'],['/jobs','Jobs'],['/kontakt','Kontakt']]}
 };
-
-function closeAllDropdowns() {
-  $$('.nav-dd.open').forEach(dd => {
-    dd.classList.remove('open');
-    const b = dd.querySelector('.dd-toggle');
-    if (b) b.setAttribute('aria-expanded', 'false');
-  });
-  if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.nav-dd')) {
-    document.activeElement.blur();
-  }
+const SEGOF=(a,b)=>{
+  if(a==='haeuser'&&(b==='doppel-reihenhaus'||b==='firmengebaeude'))return 'projekte';
+  if(['privat','haeuser','weg-zum-haus','konfigurator','rundgang','ablauf'].includes(a))return 'privat';
+  if(a==='architekten')return 'architekten';
+  if(['projekte','holzbau-4-0'].includes(a))return 'projekte';
+  if(['ueber-uns','referenzen','jobs','kontakt'].includes(a))return 'unternehmen';
+  return '';
+};
+function injectSubnav(a,b){
+  if(!a||a==='home'||a==='impressum'||a==='datenschutz')return;
+  const seg=SEGOF(a,b),cfg=SUBNAVS[seg];if(!cfg)return;
+  const curPath='/'+(b?a+'/'+b:a);
+  const bar=document.createElement('div');
+  bar.className='subbar';
+  bar.setAttribute('role','navigation');
+  bar.setAttribute('aria-label','Unterpunkte '+cfg.label);
+  bar.innerHTML=`<div class="wrap subbar-in"><span class="subbar-lbl">${cfg.label}</span><div class="subbar-links">${cfg.items.map(([href,label])=>{
+    const active=curPath===href||(href==='/haeuser'&&a==='haeuser'&&b&&seg==='privat')||(href==='/referenzen'&&a==='referenzen');
+    return `<a href="${href}"${active?' class="on" aria-current="page"':''}>${label}</a>`;
+  }).join('')}</div></div>`;
+  const ph=app.querySelector('.phero');
+  if(ph)ph.insertAdjacentElement('afterend',bar);
+  else app.insertAdjacentElement('afterbegin',bar);
+}
+function closeAllDropdowns(){
+  $$('.nav-dd.open').forEach(dd=>{dd.classList.remove('open');const b=dd.querySelector('.dd-toggle');if(b)b.setAttribute('aria-expanded','false')});
+  if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.nav-dd'))document.activeElement.blur();
 }
 
-function initB() {
-  if (window.__PRE) return;
-  // Make all reveal elements immediately visible without scroll lag
-  $$('.reveal,.b-up,.rise,.b-img', app).forEach(el => el.classList.add('in', 'b-in'));
-  // Ensure lazy videos with data-src play cleanly when visible
-  $$('video[data-src]', app).forEach(v => {
-    v.src = v.dataset.src;
-    v.removeAttribute('data-src');
-  });
-  // Drag-scroll for horizontal reference strips on subpages
-  $$('[data-drag]', app).forEach(st => {
-    let down = false, sx = 0, sl = 0, moved = 0;
-    st.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse') return;
-      down = true; moved = 0; sx = e.clientX; sl = st.scrollLeft;
-      st.classList.add('drag');
-    });
-    const mv = e => {
-      if (!down) return;
-      const dx = e.clientX - sx;
-      moved = Math.max(moved, Math.abs(dx));
-      st.scrollLeft = sl - dx;
-    };
-    const up = () => { if (!down) return; down = false; st.classList.remove('drag'); };
-    addEventListener('pointermove', mv);
-    addEventListener('pointerup', up);
-    cleanup.push(() => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); });
-    st.addEventListener('click', e => { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
-  });
-  // Testimonials carousel (calm, longer interval, manual control)
-  $$('[data-voices]', app).forEach(vo => {
-    const fs = $$('figure', vo), sec = vo.closest('section'), c = $('.vo-c', sec), bar = $('.vo-bar i', sec);
-    let i = 0, t = 0, hold = false;
-    const show = n => {
-      i = (n + fs.length) % fs.length;
-      fs.forEach((f, k) => f.classList.toggle('on', k === i));
-      if (c) c.textContent = '0' + (i + 1) + ' / 0' + fs.length;
-      if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
-    };
-    $$('[data-vo]', sec).forEach(b => b.onclick = () => { show(i + +b.dataset.vo); clearInterval(t); t = 0; sec.classList.add('manual'); });
-    if (!reduce) {
-      t = setInterval(() => { if (!hold && sec.getBoundingClientRect().top < innerHeight && sec.getBoundingClientRect().bottom > 0) show(i + 1); }, 10000);
-      vo.addEventListener('pointerenter', () => hold = true);
-      vo.addEventListener('pointerleave', () => hold = false);
-      cleanup.push(() => clearInterval(t));
-    } else sec.classList.add('manual');
-  });
+/* ===================== VERSION B: Szenen, Einblendungen, Übergänge ===================== */
+const fineB=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let lenis=null,navTall=true;
+const CT={haeuser:'Häuser','weg-zum-haus':'Ihr Weg',konfigurator:'Konfigurator',rundgang:'Rundgang',ablauf:'Ablauf',referenzen:'Referenzen','holzbau-4-0':'Holzbau 4.0','ueber-uns':'Über uns',kontakt:'Kontakt',jobs:'Jobs'};
+function splitWords(el){if(el.dataset.sw)return;el.dataset.sw=1;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){if(!c.textContent.trim())return;const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}const o=document.createElement('span');o.className='w';const i=document.createElement('span');i.textContent=t;o.appendChild(i);f.appendChild(o)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR'&&c.tagName!=='SVG'&&!c.classList.contains('w'))walk(c)})};walk(el);const ws=$$('.w',el);ws.forEach((w,i)=>w.style.setProperty('--i',i));el.style.setProperty('--n',ws.length)}
+function initB(){
+  if(window.__PRE)return;
+  if(lenis)lenis.scrollTo(0,{immediate:true,force:true});
+  navTall=!!$('.phero,.s-hero',app);
+  // Überschriften: Wörter steigen aus der Zeile
+  $$('h1,h2,[data-split]',app).forEach(h=>{if(h.closest('[data-nosplit],.b3,.ctl,.tourpage,.lightbox')||h.hasAttribute('data-nosplit')||h.id||h.querySelector('[id]'))return;splitWords(h);h.classList.add('rise')});
+  $$('[data-fill]',app).forEach(splitWords);
+  // Bilder öffnen sich von oben
+  $$('.img,.vid',app).forEach(el=>{if(el.closest('.gal,.b3,.viewer,.tourpage,.track,.card,.stat6')||el.classList.contains('viewer'))return;el.classList.add('b-img')});
+  $$('.hrow-img',app).forEach(el=>el.classList.add('b-img'));
+  $$('.stat6 figure,.gal .img,.feat>div,.hurdle,.tile,.card,.refc,.roof,.testi figure,.checklist li,.member,.job',app).forEach((el,i)=>{el.classList.add('b-up');el.style.setProperty('--d',(i%3)*.09+'s')});
+  $$('.section .eyebrow,.prose,p.lead',app).forEach(el=>{if(!el.closest('.b-up,.s-hero,.s-mask,.s-chap,.ch,.check,.ctl'))el.classList.add('b-up')});
+  // Zahlen zählen hoch
+  const cnt=el=>{const to=+el.dataset.count,from=el.dataset.from?+el.dataset.from:0,t0=performance.now(),d=1700;if(reduce||to<2){el.textContent=to;return}const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,4);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('b-in');$$('[data-count]',e.target).forEach(cnt);io.unobserve(e.target)}}),{threshold:.04,rootMargin:'0px 0px -2% 0px'});
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(e.target._bs||[]).forEach(x=>x.classList.add('b-in'));io2.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -4% 0px'});
+  $$('.rise,.b-up',app).forEach(el=>io.observe(el));$$('.b-img',app).forEach(el=>{const t=el.parentElement;(t._bs||(t._bs=[])).push(el);io2.observe(t)});cleanup.push(()=>{io.disconnect();io2.disconnect()});
+  // Szenen: Fortschritt 0–1 als CSS-Variable
+  const scenes=$$('[data-scene]',app).map(el=>({el,cur:0,first:true})),ph=$('.phero',app),rails=$$('.s-rail',app),hero=$('.s-hero',app),pars=$$('[data-par]',app),mask=$('.s-mask',app),chap=$('.s-chap',app);
+  scenes.forEach(s=>{if(s.el.classList.contains('s-rail')){s.rn=$('.rail-n',s.el);s.rc=$$('.track figure',s.el).length;s.ln=0}});const measure=()=>{rails.forEach(rail=>{const tr=$('.track',rail);rail.style.setProperty('--tx',Math.max(0,tr.scrollWidth-innerWidth))})};measure();setTimeout(measure,600);addEventListener('resize',measure);cleanup.push(()=>removeEventListener('resize',measure));
+  // Wortmaske: Skalierung um den Stamm des „l“
+  scenes.forEach(s=>{if(!s.el.classList.contains('s-mask'))return;s.mg=$('.mk-g',s.el);s.mo=[800,430];const tx=$('text',s.el);const fit=()=>{try{const b=tx.getExtentOfChar(+tx.dataset.ch||2);let ty=0;try{ty=new DOMMatrix(getComputedStyle(tx).transform).m42||0}catch(e){}s.mo=[b.x+b.width*.5,b.y+b.height*.52+ty];let r=s.mg.querySelector('rect');if(!r){r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('fill','#000');s.mg.appendChild(r)}const fs=parseFloat(getComputedStyle(tx).fontSize)||parseFloat(tx.getAttribute('font-size'))||520,w=fs*.05,h=fs*.26;r.setAttribute('x',s.mo[0]-w/2);r.setAttribute('y',s.mo[1]-h/2);r.setAttribute('width',w);r.setAttribute('height',h)}catch(e){}};fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,1200)});
+  let alive=true,spc=0,lastN=0;const root=document.documentElement,k=lenis?.5:1;let svh=0;if(!lenis){const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(d);svh=d.offsetHeight;addEventListener('orientationchange',()=>setTimeout(()=>{svh=d.offsetHeight},400));cleanup.push(()=>d.remove())}
+  const tick=()=>{if(!alive)return;requestAnimationFrame(tick);const vh=svh||innerHeight;
+    scenes.forEach(s=>{const r=s.el.getBoundingClientRect(),span=r.height-vh;if(r.bottom<-vh||r.top>vh*2)return;const t=span>0?Math.max(0,Math.min(1,-r.top/span)):(r.top<vh?1:0);s.cur=s.first||reduce?t:s.cur+(t-s.cur)*k;s.first=false;if(Math.abs(t-s.cur)<.0004)s.cur=t;s.el.style.setProperty('--p',s.cur.toFixed(4));
+      if(s.mg){const mg=s.mg,mo=s.mo;const a=Math.max(0,Math.min(1,(s.cur-.12)/.6)),sc=Math.exp(Math.pow(a,1.6)*Math.log(240));mg.setAttribute('transform',`translate(${mo[0]} ${mo[1]}) scale(${sc.toFixed(3)}) translate(${-mo[0]} ${-mo[1]})`)}
+      if(s.rn){const n=Math.min(s.rc,1+Math.floor(s.cur*(s.rc+.2)));if(n!==s.ln){s.ln=n;s.rn.textContent=String(n).padStart(2,'0')}}
+      if(s.el===chap){const n=s.cur<.3?1:s.cur<.63?2:3;if(chap.dataset.n!=n)chap.dataset.n=n}});
+    if(hero)hero.classList.toggle('live',scenes[0].cur>.62);
+    scenes.forEach(s=>{if(s.mg)s.el.classList.toggle('live',s.cur>.8)});
+    if(ph){const r=ph.getBoundingClientRect();if(r.bottom>0)ph.style.setProperty('--hp',Math.max(0,Math.min(1,-r.top/r.height)).toFixed(4))}
+    if(lenis)pars.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;el.style.setProperty('--py',(((r.top+r.height/2)-vh/2)/vh).toFixed(4))});
+    const max=root.scrollHeight-vh,sp=max>0?scrollY/max:0;spc+=(sp-spc)*.2;root.style.setProperty('--sp',spc.toFixed(4))};
+  tick();cleanup.push(()=>{alive=false});
+  // Häuser-Verzeichnis: Bild folgt dem Zeiger
+  const pv=$('.idx-prev',app);if(pv&&fineB){let tx=0,ty=0,x=0,y=0,on=false,rot=0;const mv=e=>{tx=e.clientX+28;ty=e.clientY-pv.offsetHeight*.5};const lp=()=>{if(!alive)return;requestAnimationFrame(lp);const dx=tx-x;x+=dx*.14;y+=(ty-y)*.14;rot+=(Math.max(-6,Math.min(6,dx*.05))-rot)*.12;pv.style.transform=`translate3d(${Math.min(x,innerWidth-pv.offsetWidth-20)}px,${Math.max(90,Math.min(y,innerHeight-pv.offsetHeight-20))}px,0) rotate(${rot.toFixed(2)}deg)`};lp();
+    $$('.idx a',app).forEach(a=>{a.addEventListener('pointerenter',e=>{mv(e);if(!on){x=tx;y=ty;on=true}pv.classList.add('on');$$('img',pv).forEach(i=>i.classList.toggle('on',i.dataset.k===a.dataset.prev))});a.addEventListener('pointermove',mv)});
+    $('.idx',app).addEventListener('pointerleave',()=>{pv.classList.remove('on');on=false})}
+  // Referenzband: mit der Maus ziehen
+  $$('[data-drag]',app).forEach(st=>{let down=false,sx=0,sl=0,moved=0,vx=0,lx=0,raf=0;st.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;sx=lx=e.clientX;sl=st.scrollLeft;vx=0;cancelAnimationFrame(raf);st.classList.add('drag')});
+    const mv=e=>{if(!down)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));vx=e.clientX-lx;lx=e.clientX;st.scrollLeft=sl-dx};const up=()=>{if(!down)return;down=false;st.classList.remove('drag');const gl=()=>{vx*=.94;st.scrollLeft-=vx;if(Math.abs(vx)>.4)raf=requestAnimationFrame(gl)};gl()};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);cleanup.push(()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);cancelAnimationFrame(raf)});
+    st.addEventListener('click',e=>{if(moved>8){e.preventDefault();e.stopPropagation()}},true)});
+  // Kundenstimmen: eine große Stimme, wechselt von selbst
+  $$('[data-voices]',app).forEach(vo=>{const fs=$$('figure',vo),sec=vo.closest('section'),c=$('.vo-c',sec),bar=$('.vo-bar i',sec);let i=0,t=0,hold=false;const show=n=>{i=(n+fs.length)%fs.length;fs.forEach((f,k)=>f.classList.toggle('on',k===i));c.textContent='0'+(i+1)+' / 0'+fs.length;if(bar){bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''}};
+    $$('[data-vo]',sec).forEach(b=>b.onclick=()=>{show(i+ +b.dataset.vo);clearInterval(t);t=0;sec.classList.add('manual')});
+    if(!reduce){t=setInterval(()=>{if(!hold&&sec.getBoundingClientRect().top<innerHeight&&sec.getBoundingClientRect().bottom>0)show(i+1)},8000);vo.addEventListener('pointerenter',()=>hold=true);vo.addEventListener('pointerleave',()=>hold=false);cleanup.push(()=>clearInterval(t))}else sec.classList.add('manual')});
+  // Ruhige Schaltflächen ohne Magnet-Wackeln
 }
-
-(function bootCalm() {
-  document.body.classList.add('ready', 'calm-v3');
-  // Header dropdowns (click toggle + keyboard Escape + outside click)
-  $$('.nav-dd').forEach(dd => {
-    const btn = dd.querySelector('.dd-toggle');
-    if (btn) {
-      btn.addEventListener('click', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        const willOpen = !dd.classList.contains('open');
-        closeAllDropdowns();
-        if (willOpen) {
-          dd.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-    }
-  });
-  document.addEventListener('click', e => {
-    if (!e.target.closest('.nav-dd')) closeAllDropdowns();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      closeAllDropdowns();
-      setMenu(false);
-    }
-  });
-  // Keep nav bar calm & visible on scroll
-  const nv = $('#nav');
-  const syncNav = () => nv.classList.toggle('bar', scrollY > 36);
-  addEventListener('scroll', syncNav, { passive: true });
-  syncNav();
+/* Seitenwechsel: Vorhang fährt von unten zu, dann wird getauscht */
+const go0=go;let goBusy=false;
+const goB=path=>{closeAllDropdowns();setMenu(false);const key=path.replace(/^#?\/?/,'').split('/')[0];const cu=$('#curtain');if(reduce||!cu||window.__PRE){go0(path);return}if(goBusy)return;goBusy=true;$('span',cu).textContent=CT[key]||'Esterbauer';document.body.classList.remove('pt-out');document.body.classList.add('pt-in');setTimeout(()=>{go0(path);requestAnimationFrame(()=>{document.body.classList.remove('pt-in');document.body.classList.add('pt-out');goBusy=false;setTimeout(()=>document.body.classList.remove('pt-out'),950)})},420)};
+/* einmalig: Auftakt, Zeiger, Menüvorschau, weiches Scrollen */
+(function bootB(){
+  if(window.__PRE)return;
+  if(fineB&&!reduce&&window.Lenis){try{lenis=new Lenis({lerp:.085,wheelMultiplier:.95,prevent:n=>!!(n.closest&&n.closest('.viewer,.b3-stage,.overlay,.lightbox,.ctl,.tourpage,.tl-rail,canvas,textarea,select,[data-lenis-prevent]'))});(function r(t){lenis.raf(t);requestAnimationFrame(r)})(performance.now());new MutationObserver(()=>{document.body.classList.contains('menu-open')||document.body.classList.contains('lb-open')?lenis.stop():lenis.start()}).observe(document.body,{attributes:true,attributeFilter:['class']})}catch(e){lenis=null}}
+  const pre=$('#pre'),t0=performance.now(),seen=(()=>{try{return sessionStorage.getItem('ebPre')}catch(e){return 0}})();
+  const done=()=>{if(pre){pre.classList.add('done');setTimeout(()=>pre.remove(),1100)}document.body.classList.add('ready');try{sessionStorage.setItem('ebPre','1')}catch(e){}};
+  if(!pre||reduce)done();else{const min=seen?200:750;const pc=$('.pre-c',pre);if(pc&&!seen){const st=()=>{const k=Math.min(1,(performance.now()-t0)/1700);pc.textContent=String(Math.round((1-Math.pow(1-k,3))*100)).padStart(3,'0');if(k<1)requestAnimationFrame(st)};st()}const go2=()=>setTimeout(done,Math.max(0,min-(performance.now()-t0)));(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go2,go2);setTimeout(done,3800)}
+  const cur=$('#cur');if(cur&&fineB&&!reduce){let x=-99,y=-99,tx=-99,ty=-99;const lab=$('span',cur);addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.add('on');const el=e.target.closest?e.target:null;if(!el)return;const inV=el.closest('.viewer,.b3-stage,canvas');const big=!inV&&el.closest('a.hrow,.nxt,.idx a,.card,.refc,[data-zoom],.tour,.refs-strip');const t=!inV&&el.closest('a,button,summary,label,input,select,textarea');cur.classList.toggle('view',!!big);cur.classList.toggle('big',!big&&!!t);if(big&&lab)lab.textContent=big.matches('[data-zoom]')?'Groß':big.matches('.refs-strip')?'Ziehen':big.matches('.tour')?'Start':'Ansehen'},{passive:true});document.addEventListener('pointerleave',()=>cur.classList.remove('on'));(function lp(){requestAnimationFrame(lp);x+=(tx-x)*.2;y+=(ty-y)*.2;cur.style.transform=`translate3d(${x}px,${y}px,0)`})()}
+  {const nv=$('#nav');let ly=scrollY;(function lp(){requestAnimationFrame(lp);const y=scrollY,d=y-ly;nv.classList.toggle('bar',y>(navTall?innerHeight*.9:70));if(Math.abs(d)<4)return;nv.classList.toggle('away',d>0&&y>innerHeight*.6&&!document.querySelector('#overlay.open'));ly=y})()}
+  const ovl=$('#overlay');if(ovl){const links=$$('.ov-links a',ovl),box=$('.ov-prev',ovl);links.forEach((a,i)=>a.style.setProperty('--i',i));if(box){const show=k=>$$('img',box).forEach(i=>i.classList.toggle('on',i.dataset.k===k));links.forEach(a=>{a.addEventListener('pointerenter',()=>show(a.dataset.pv));a.addEventListener('focus',()=>show(a.dataset.pv))});new MutationObserver(()=>{if(ovl.classList.contains('open')){$$('img[data-src]',box).forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});show(links[0].dataset.pv)}}).observe(ovl,{attributes:true,attributeFilter:['class']})}}
 })();
 
+/* Header-Dropdowns (Klick + Escape + Outside-Click) */
+$$('.nav-dd').forEach(dd=>{
+  const btn=dd.querySelector('.dd-toggle');
+  if(btn){
+    btn.addEventListener('click',e=>{
+      e.preventDefault();e.stopPropagation();
+      const willOpen=!dd.classList.contains('open');
+      closeAllDropdowns();
+      if(willOpen){dd.classList.add('open');btn.setAttribute('aria-expanded','true')}
+    });
+  }
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-dd'))closeAllDropdowns()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAllDropdowns();setMenu(false)}});
 route();
 })();

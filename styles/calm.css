@@ -1,72 +1,83 @@
 /* ==========================================================================
-   Esterbauer Holzbau — V3.3 (Ruhig · Reduziert · Strukturiert)
-   Bewahrt das CD-Manual (Logo, Esterbauer Grün, Schiefer, Naturpapier, Typo),
-   entfernt Unruhe/Scroll-Tricks und ergänzt klare Unterpunkte & Struktur.
+   Esterbauer Holzbau — V3.4 (Front-Animationen als Kern · Ruhiger · Unterpunkte · Strukturiert)
+   Behält alle filmischen v3-Animationen (Holz./Plan./Serie.-Masken, Word-Scrub,
+   Lenis, Szenen, Reveals), stimmt sie ruhiger & kompakter ab und ergänzt
+   klare Unterpunkte im Header, ein 4-Spalten-Menü und Bereichs-Subnavigation.
    ========================================================================== */
 
 :root {
-  --calm-dark: #2f3630;
-  --calm-dark-2: #363d37;
-  --calm-paper: #f2efe8;
-  --calm-paper-2: #e8e3d9;
-  --calm-card: #ffffff;
-  --calm-ink: #1b221c;
-  --calm-mute: #59635b;
   --calm-line: rgba(27, 34, 28, .12);
   --calm-line-dark: rgba(242, 239, 232, .14);
   --nav-h: 72px;
 }
 
-/* ---------- 1. Unruhe entfernen ---------- */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-h) + 56px);
-}
-
-body.calm-v3 {
-  background: var(--calm-dark-2);
-  color: var(--bone);
-  cursor: auto !important;
-}
-
-.sprog, #pre, #curtain, #cur, .idx-prev, .todo {
+/* ---------- 1. Ruhigere Abstimmung der Front-Animationen (Kern bleibt 100% erhalten!) ---------- */
+/* Kein dicker Balken links, kein nervöser Cursor-Ring, kein interner Netlify-Hinweis */
+.sprog, #cur, .todo {
   display: none !important;
 }
 
-/* Keine blockierenden oder verzögerten Scroll-Reveals */
-.reveal, .b-up, .rise, .b-img, .b-img img {
-  opacity: 1 !important;
-  transform: none !important;
-  clip-path: none !important;
-  transition: none !important;
-  animation: none !important;
+/* Gestrafftes, ruhigeres Pacing der Scroll-Szenen (volle Animationen, weniger Leer-Scrollen) */
+.home .s-open {
+  height: 265vh !important;
 }
-.rise .w > span {
-  transform: none !important;
-  opacity: 1 !important;
+.home .s-mask {
+  height: 240vh !important;
 }
-.phero img, .phero video, .phero::before, .phero::after {
-  animation: none !important;
+.s-say {
+  height: 185vh !important;
+}
+.s-chap {
+  height: 310vh !important;
+}
+.s-rail.yrs {
+  height: 300vh !important;
 }
 
-/* Ruhige Buttons (kein Magnet-Wackeln) */
+/* Unterpunkte-Hinweis auf den 3 Front-Bereichskarten (Privat / Architekten / Projekte) */
+.tp-sub {
+  display: block;
+  margin-top: 10px;
+  font-family: "Inter Tight", var(--body);
+  font-size: 12.5px;
+  letter-spacing: .04em;
+  color: rgba(236, 231, 219, .76);
+  line-height: 1.45;
+}
+@media (max-width: 820px) {
+  .tp-sub { display: none; }
+}
+
+/* Ruhigere, dezentere Übergangszeiten */
 .btn {
-  border-radius: 3px !important;
-  transition: background-color .2s ease, border-color .2s ease, color .2s ease !important;
-  transform: none !important;
-  letter-spacing: .12em !important;
-}
-.btn.ghost-light {
-  background: transparent;
-  border: 1px solid rgba(242, 239, 232, .4);
-  color: #f4f1ea;
-}
-.btn.ghost-light:hover {
-  border-color: #f4f1ea;
-  background: rgba(242, 239, 232, .08);
+  transition: background-color .22s ease, border-color .22s ease, color .22s ease !important;
 }
 
-/* ---------- 2. Ruhiger, strukturierter Header mit Unterpunkten ---------- */
+/* Zitat-Karussell ohne Geistertext-Überlagerung */
+.s-voices .vo figure {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity .35s ease !important;
+}
+.s-voices .vo figure.on {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+/* 3D-Konfigurator Schnellstart-Presets: Labels passen sauber in die Karten */
+.k-presets button,
+.presets button {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(11px, .85vw, 13px) !important;
+  letter-spacing: .08em !important;
+  padding-inline: 10px !important;
+}
+
+/* ---------- 2. Ruhiger, strukturierter Header mit echten Unterpunkte-Dropdowns ---------- */
 .nav {
   position: fixed !important;
   top: 0;
@@ -77,18 +88,19 @@ body.calm-v3 {
   display: flex !important;
   align-items: center !important;
   gap: 0 !important;
-  background: rgba(47, 54, 48, .96) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  border-bottom: 1px solid var(--calm-line-dark);
+  background: rgba(54, 61, 55, .86) !important;
+  backdrop-filter: blur(14px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15) !important;
+  border-bottom: 1px solid rgba(242, 239, 232, .1);
   color: #f4f1ea !important;
   mix-blend-mode: normal !important;
   transform: none !important;
-  z-index: 100 !important;
+  z-index: 110 !important;
 }
 
+.nav.bar,
 .nav.solid:not(.bar) {
-  background: rgba(47, 54, 48, .97) !important;
+  background: rgba(47, 54, 48, .96) !important;
   color: #f4f1ea !important;
 }
 
@@ -107,7 +119,6 @@ body.calm-v3 {
   width: clamp(142px, 12vw, 196px) !important;
 }
 
-/* Desktop-Hauptnavigation mit Dropdown-Unterpunkten */
 .nav-main {
   display: flex;
   align-items: center;
@@ -168,7 +179,6 @@ body.calm-v3 {
   transform: rotate(180deg);
 }
 
-/* Dropdown-Panel */
 .dd-panel {
   position: absolute;
   top: calc(100% + 10px);
@@ -179,19 +189,17 @@ body.calm-v3 {
   border: 1px solid rgba(244, 241, 234, .14);
   border-top: 2px solid var(--green);
   border-radius: 4px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, .32);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .34);
   opacity: 0;
   visibility: hidden;
   transform: translateY(6px);
   transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
-  z-index: 120;
+  z-index: 130;
 }
 .nav-dd:last-child .dd-panel {
   left: auto;
   right: 0;
 }
-
-/* Hover-Brücke damit das Menü beim Runterfahren nicht schließt */
 .dd-panel::before {
   content: "";
   position: absolute;
@@ -290,7 +298,7 @@ body.calm-v3 {
   .nav .menu-btn { margin-left: auto; }
 }
 
-/* ---------- 3. Strukturiertes 4-Spalten-Menü-Overlay (ohne Überlauf!) ---------- */
+/* ---------- 3. Strukturiertes 4-Spalten-Menü-Overlay (passt sauber auf 1280x800) ---------- */
 .overlay {
   position: fixed !important;
   inset: 0 !important;
@@ -308,7 +316,6 @@ body.calm-v3 {
   box-sizing: border-box !important;
 }
 
-/* Neutralisiere riesige base.css .overlay a Regeln */
 .overlay a {
   font-family: "Inter Tight", var(--body) !important;
   font-size: 15px !important;
@@ -497,14 +504,14 @@ body.calm-v3 {
   .ov-cols { grid-template-columns: 1fr; gap: 24px; }
 }
 
-/* ---------- 4. Bereichs-Subnavigation (Unterpunkte auf Unterseiten) ---------- */
+/* ---------- 4. Bereichs-Subnavigation (Unterpunkte direkt auf Unterseiten) ---------- */
 .subbar {
   position: sticky;
   top: var(--nav-h);
   z-index: 40;
   background: #f8f6f1;
   border-bottom: 1px solid var(--calm-line);
-  color: var(--calm-ink);
+  color: #1b221c;
 }
 .subbar-in {
   display: flex;
@@ -538,21 +545,20 @@ body.calm-v3 {
   font-family: "Inter Tight", var(--body);
   font-size: 14px;
   font-weight: 500;
-  color: var(--calm-mute);
+  color: #59635b;
   padding: 13px 12px;
   border-bottom: 2px solid transparent;
   white-space: nowrap;
   transition: color .18s ease, border-color .18s ease;
 }
-.subbar-links a:hover {
-  color: var(--calm-ink);
+.subbar-links a:hover,
+.subbar-links a.on {
+  color: #1b221c;
 }
 .subbar-links a.on {
-  color: var(--calm-ink);
   border-bottom-color: var(--green);
 }
 
-/* Seiten ohne .phero (Konfigurator, Rundgang, Kontakt): Abstand unter Header */
 main.konfigurator,
 main.rundgang,
 main.kontakt,
@@ -564,680 +570,5 @@ main.konfigurator .kpage,
 main.kontakt .cta-sec,
 main.impressum .section,
 main.datenschutz .section {
-  padding-top: clamp(48px, 6vw, 84px) !important;
-}
-
-/* ---------- 5. Neue, ruhige & reduzierte Startseite ---------- */
-.calm-hero {
-  background: var(--calm-dark-2);
-  color: #f4f1ea;
-  padding: calc(var(--nav-h) + clamp(36px, 5vh, 64px)) 0 clamp(48px, 6vh, 80px);
-}
-
-.calm-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  gap: clamp(28px, 4vw, 64px);
-  align-items: center;
-}
-
-.calm-claim-row {
-  margin-bottom: 22px;
-}
-
-.calm-claim {
-  display: inline-block;
-  font-size: clamp(22px, 2.2vw, 32px) !important;
-  line-height: 1 !important;
-  padding: .08em .28em .06em !important;
-  border-left-width: 3px !important;
-  border-right-width: 3px !important;
-  color: #f4f1ea;
-}
-
-.calm-h1 {
-  font-family: "Instrument Serif", Georgia, serif !important;
-  font-weight: 400 !important;
-  font-size: clamp(40px, 4.6vw, 68px) !important;
-  line-height: 1.04 !important;
-  letter-spacing: -.02em !important;
-  color: #fff;
-  margin: 0 0 20px;
-}
-.calm-h1 em {
-  font-style: italic !important;
-  color: var(--green-soft) !important;
-}
-
-.calm-lead {
-  font-family: "Inter Tight", var(--body);
-  font-size: clamp(16px, 1.2vw, 18.5px);
-  line-height: 1.62;
-  color: rgba(244, 241, 234, .82);
-  max-width: 52ch;
-  margin: 0 0 28px;
-}
-
-.calm-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 26px;
-}
-
-.calm-motto {
-  font-size: 13px;
-  letter-spacing: .06em;
-  color: rgba(244, 241, 234, .58);
-  margin: 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--calm-line-dark);
-}
-
-.calm-hero-media {
-  margin: 0;
-  border-radius: 4px;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: #242b25;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, .24);
-}
-.calm-hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-@media (max-width: 960px) {
-  .calm-hero-grid { grid-template-columns: 1fr; }
-  .calm-hero-media { aspect-ratio: 16 / 10; }
-}
-
-/* Sektion: Drei Bereiche mit direkten Unterpunkten */
-.calm-areas {
-  background: var(--calm-paper) !important;
-  color: var(--calm-ink) !important;
-  padding: clamp(56px, 7vw, 96px) 0 !important;
-}
-
-.calm-sec-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 16px 40px;
-  margin-bottom: clamp(28px, 4vw, 48px);
-}
-.calm-sec-head .h-l {
-  font-family: "Instrument Serif", Georgia, serif !important;
-  font-weight: 400 !important;
-  font-size: clamp(32px, 3.6vw, 52px) !important;
-  line-height: 1.06 !important;
-  letter-spacing: -.02em;
-}
-.calm-sec-head .h-l em {
-  font-style: italic !important;
-  color: var(--green-deep) !important;
-}
-.calm-sec-head .lead {
-  max-width: 40ch;
-  margin: 0;
-  font-size: 16px;
-}
-
-.area-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 2vw, 28px);
-}
-
-.area-card {
-  background: var(--calm-card);
-  border: 1px solid var(--calm-line);
-  border-radius: 4px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: border-color .2s ease, box-shadow .2s ease;
-}
-.area-card:hover {
-  border-color: rgba(98, 150, 35, .45);
-  box-shadow: 0 12px 30px rgba(27, 34, 28, .07);
-}
-
-.area-img {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: #2b322c;
-}
-.area-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .45s ease;
-}
-.area-card:hover .area-img img {
-  transform: scale(1.03);
-}
-.area-num {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: rgba(47, 54, 48, .86);
-  color: #f4f1ea;
-  font-family: "Barlow Condensed", var(--display);
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: .16em;
-  padding: 4px 10px;
-  border-radius: 2px;
-}
-
-.area-body {
-  padding: 24px 24px 22px;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-.area-sub {
-  font-size: 12.5px;
-  letter-spacing: .06em;
-  color: var(--green-deep);
-  font-weight: 600;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.area-body h3 {
-  font-family: "Instrument Serif", Georgia, serif !important;
-  font-weight: 400 !important;
-  font-size: 34px !important;
-  line-height: 1.05 !important;
-  margin: 0 0 10px;
-  color: var(--calm-ink);
-}
-.area-body > p {
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--calm-mute);
-  margin: 0 0 18px;
-}
-
-.area-links {
-  list-style: none;
-  margin: 0 0 20px;
-  padding: 14px 0 0;
-  border-top: 1px solid var(--calm-line);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.area-links a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--calm-ink);
-  padding: 4px 0;
-  transition: color .15s ease;
-}
-.area-links a::after {
-  content: "→";
-  color: var(--green-deep);
-  font-size: 13px;
-  opacity: .7;
-  transition: transform .15s ease, opacity .15s ease;
-}
-.area-links a:hover {
-  color: var(--green-deep);
-}
-.area-links a:hover::after {
-  transform: translateX(3px);
-  opacity: 1;
-}
-
-.area-cta {
-  margin-top: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: "Barlow Condensed", var(--display);
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: #fff;
-  background: var(--green);
-  padding: 11px 16px;
-  border-radius: 3px;
-  align-self: flex-start;
-  transition: background-color .2s ease;
-}
-.area-cta:hover {
-  background: var(--green-deep);
-}
-.area-cta svg {
-  width: 15px;
-  height: 15px;
-}
-
-@media (max-width: 960px) {
-  .area-grid { grid-template-columns: 1fr; }
-}
-
-/* Sektion: Unser Maßstab + 4 Fakten kombiniert (ruhig & kompakt) */
-.calm-statement {
-  background: var(--calm-dark-2) !important;
-  color: #f4f1ea;
-  padding: clamp(56px, 7vw, 96px) 0 !important;
-}
-
-.calm-stmt-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: start;
-}
-
-.calm-stmt-copy blockquote {
-  margin: 0 0 26px;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-size: clamp(26px, 2.6vw, 38px);
-  line-height: 1.24;
-  color: #f4f1ea;
-  font-weight: 400;
-}
-
-.calm-stmt-copy .sig {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.calm-stmt-copy .sig img {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 15%;
-}
-.calm-stmt-copy .sig span {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 13.5px;
-  color: rgba(244, 241, 234, .7);
-}
-.calm-stmt-copy .sig b {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-weight: 400;
-  font-size: 21px;
-  color: #fff;
-}
-
-.calm-facts-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-.cf-item {
-  background: rgba(255, 255, 255, .04);
-  border: 1px solid var(--calm-line-dark);
-  border-radius: 4px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.cf-item small {
-  font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--green-soft);
-}
-.cf-item b {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(30px, 2.8vw, 42px);
-  line-height: 1.02;
-  color: #fff;
-}
-.cf-item span {
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: rgba(244, 241, 234, .72);
-}
-
-@media (max-width: 900px) {
-  .calm-stmt-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-  .calm-facts-grid { grid-template-columns: 1fr; }
-}
-
-/* Sektion: Ausgewählte Referenzen (ruhiges 3er-Grid) */
-.calm-refs-sec {
-  background: #f8f6f1 !important;
-  color: var(--calm-ink) !important;
-  padding: clamp(56px, 7vw, 88px) 0 !important;
-  border-bottom: 1px solid var(--calm-line);
-}
-
-.calm-ref-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 2vw, 28px);
-}
-
-.calm-ref-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  color: var(--calm-ink);
-}
-.calm-ref-img {
-  display: block;
-  aspect-ratio: 4 / 3;
-  border-radius: 4px;
-  overflow: hidden;
-  background: #d8d3c8;
-}
-.calm-ref-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .4s ease;
-}
-.calm-ref-card:hover .calm-ref-img img {
-  transform: scale(1.03);
-}
-.calm-ref-meta {
-  font-size: 12px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--calm-mute);
-}
-.calm-ref-card strong {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-weight: 400;
-  font-size: 26px;
-  line-height: 1.1;
-  color: var(--calm-ink);
-}
-.calm-ref-card:hover strong {
-  color: var(--green-deep);
-}
-
-@media (max-width: 820px) {
-  .calm-ref-grid { grid-template-columns: 1fr; }
-}
-
-/* Kundenstimmen kompakter & ruhiger (ohne Überblend-Überlagerung) */
-.calm-voices {
-  padding: clamp(52px, 6vw, 84px) 0 !important;
-  background: var(--calm-paper) !important;
-  border-bottom: 1px solid var(--calm-line);
-}
-.s-voices .vo figure {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  transition: opacity .28s ease !important;
-}
-.s-voices .vo figure.on {
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-}
-
-/* ---------- 6. Unterseiten beruhigen & strukturieren ---------- */
-/* Kompakterer Seiten-Hero statt 100vh Blockade */
-.phero {
-  min-height: clamp(340px, 48vh, 520px) !important;
-  padding-top: calc(var(--nav-h) + 32px) !important;
-  padding-bottom: clamp(32px, 4.5vw, 56px) !important;
-}
-
-/* Scroll-gepinnte Kapitel (.s-chap) -> ruhiges 3-Spalten-Kapitel-Grid */
-.s-chap {
-  height: auto !important;
-  min-height: 0 !important;
-  padding: clamp(52px, 6vw, 84px) 0 !important;
-  background: var(--calm-dark-2) !important;
-}
-.s-chap .pin {
-  position: static !important;
-  height: auto !important;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 24px !important;
-  overflow: visible !important;
-}
-.s-chap .ch {
-  position: static !important;
-  inset: auto !important;
-  opacity: 1 !important;
-  transform: none !important;
-  clip-path: none !important;
-  display: flex !important;
-  flex-direction: column !important;
-  background: rgba(255, 255, 255, .04);
-  border: 1px solid var(--calm-line-dark);
-  border-radius: 4px;
-  overflow: hidden;
-  pointer-events: auto !important;
-}
-.s-chap .ch-bg {
-  position: relative !important;
-  inset: auto !important;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-}
-.s-chap .ch-bg::after {
-  display: none !important;
-}
-.s-chap .ch-bg img,
-.s-chap .ch-bg video {
-  position: static !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  transform: none !important;
-  filter: none !important;
-}
-.s-chap .ch-t {
-  position: static !important;
-  padding: 22px !important;
-  margin: 0 !important;
-  max-width: none !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 10px !important;
-  opacity: 1 !important;
-  transform: none !important;
-}
-.s-chap .ch-n {
-  font-family: "Inter Tight", var(--body) !important;
-  font-weight: 600 !important;
-  font-size: 12px !important;
-  letter-spacing: .16em !important;
-  color: var(--green-soft) !important;
-}
-.s-chap .ch-t h2 {
-  font-size: clamp(24px, 2vw, 32px) !important;
-  line-height: 1.12 !important;
-  margin: 0 0 8px !important;
-}
-.s-chap .ch-t p {
-  font-size: 15px !important;
-  line-height: 1.55 !important;
-  color: rgba(244, 241, 234, .78) !important;
-  margin: 0 !important;
-}
-.s-chap .ch-t .btn {
-  margin-top: 14px;
-  align-self: flex-start;
-}
-.s-chap .ch-prog {
-  display: none !important;
-}
-@media (max-width: 960px) {
-  .s-chap .pin { grid-template-columns: 1fr !important; }
-}
-
-/* Horizontale Scroll-Schienen (.s-rail & .s-rail.yrs) -> ruhige Grids */
-.s-rail,
-.s-rail.yrs {
-  height: auto !important;
-  min-height: 0 !important;
-  padding: clamp(52px, 6vw, 84px) 0 !important;
-}
-.s-rail .pin,
-.s-rail.yrs .pin {
-  position: static !important;
-  height: auto !important;
-  overflow: visible !important;
-  display: block !important;
-  padding: 0 !important;
-}
-.s-rail .rail-head {
-  position: static !important;
-  margin-bottom: 28px !important;
-}
-.s-rail .rail-head::after {
-  display: none !important;
-}
-.s-rail .track {
-  position: static !important;
-  transform: none !important;
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 24px !important;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 var(--gutter) !important;
-  width: 100% !important;
-}
-.s-rail .track figure {
-  width: auto !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.s-rail .track figure figcaption {
-  display: flex !important;
-  flex-direction: column !important;
-  grid-template-columns: none !important;
-  gap: 6px !important;
-  padding: 0 !important;
-}
-.s-rail .track figure figcaption span {
-  font-family: "Inter Tight", var(--body) !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  letter-spacing: .14em !important;
-  color: var(--green-deep) !important;
-}
-.s-rail.yrs .track figure figcaption span {
-  color: var(--green-soft) !important;
-}
-.s-rail .track figure figcaption b {
-  font-family: "Instrument Serif", Georgia, serif !important;
-  font-weight: 400 !important;
-  font-size: 24px !important;
-  line-height: 1.15 !important;
-}
-.s-rail .track figure figcaption p {
-  font-size: 14.5px !important;
-  line-height: 1.55 !important;
-  margin: 0 !important;
-  max-width: none !important;
-}
-.s-rail .track .ph {
-  aspect-ratio: 4 / 3 !important;
-  height: auto !important;
-  border-radius: 4px;
-  overflow: hidden;
-}
-.s-rail .track .ph img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.s-rail .track .end {
-  grid-column: 1 / -1;
-  width: auto !important;
-  padding: 28px 32px !important;
-  border: 1px solid var(--calm-line);
-  border-radius: 4px;
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.s-rail .rail-bar {
-  display: none !important;
-}
-@media (max-width: 900px) {
-  .s-rail .track { grid-template-columns: 1fr !important; }
-}
-
-/* Word-Scrub (.s-say auf Unterseiten) -> sofort lesbarer ruhiger Block */
-.s-say {
-  height: auto !important;
-  min-height: 0 !important;
-  padding: clamp(56px, 7vw, 92px) 0 !important;
-}
-.s-say .pin {
-  position: static !important;
-  height: auto !important;
-}
-.s-say .say,
-.s-say .say .w > span {
-  opacity: 1 !important;
-  color: #f4f1ea !important;
-}
-
-/* Verzeichnis-Listen (.idx): ruhig mit festem Mini-Bild statt schwebender Maus-Vorschau */
-.idx li a {
-  display: grid !important;
-  grid-template-columns: 44px minmax(0, 1fr) auto 88px 24px !important;
-  align-items: center !important;
-  gap: 16px !important;
-  padding: 18px 8px !important;
-}
-.idx li a .m {
-  display: block !important;
-  width: 88px;
-  height: 56px;
-  border-radius: 3px;
-  overflow: hidden;
-}
-.idx li a .m img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-@media (max-width: 720px) {
-  .idx li a {
-    grid-template-columns: 36px minmax(0, 1fr) 20px !important;
-  }
-  .idx li a .g,
-  .idx li a .m {
-    display: none !important;
-  }
-}
-
-/* Mobile-Bar ruhig */
-#mbar {
-  background: rgba(47, 54, 48, .97) !important;
-  border-top: 1px solid var(--calm-line-dark);
+  padding-top: clamp(44px, 5vw, 76px) !important;
 }
