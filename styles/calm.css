@@ -304,7 +304,7 @@
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  z-index: 220 !important;
+  z-index: 999 !important;
   background: #272e28 !important;
   padding: 0 !important;
   display: flex !important;
