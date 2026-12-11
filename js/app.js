@@ -199,7 +199,7 @@ const STAT=[['w_rahmen','Holzrahmen nach CAD','Auf dem Fertigungstisch entsteht 
  ['w_putz','Fassade & Putzgrund','Die Außenwände verlassen unsere Produktion fertig verspachtelt oder mit montierter Holzschalung.','Verspachtelte Außenwand mit Fenster- und Türelementen in der Halle'],
  ['w_lkw','Just-in-time auf den Bau','Fertige Wand-, Decken- und Dachelemente gehen verladen per Lkw termingenau an den Kran auf Ihrer Baustelle.','Fertiges Wandelement mit Fenstern auf dem Lkw in der Halle']];
 const railSection=()=>`<section class="s-rail light" data-scene><div class="pin">
-  <div class="rail-head wrap"><div><span class="eyebrow">Eigene Vorfertigung in Furkern bei Moosdorf</span><h2 class="h-m">So entsteht <em>Ihr Holzhaus.</em></h2></div><span class="cnt"><b class="rail-n">01</b> / 06 · wettergeschützt gefertigt</span></div>
+  <div class="rail-head wrap"><div><span class="eyebrow">Vorfertigung · Furkern bei Moosdorf</span><h2 class="h-m">So entsteht <em>Ihr Holzhaus.</em></h2></div><span class="cnt"><b class="rail-n">01</b> / 06 · wettergeschützt gefertigt</span></div>
   <div class="track">${STAT.map(([k,t,x,alt],i)=>`<figure><div class="ph" data-zoom="${k}"><img src="${im(k)}" alt="${alt}"></div><figcaption><span>0${i+1}</span><b>${t}</b><p>${x}</p></figcaption></figure>`).join('')}
    <div class="end"><h3>Und dann versetzt <em>der Kran.</em></h3><a class="btn solid" href="/ablauf">Ablauf &amp; 3D-Montage ansehen ${arr}</a></div></div>
   <div class="rail-bar"><i></i></div>
