@@ -271,7 +271,7 @@ function hurdles(){return `<section class="section" id="fragen"><div class="wrap
   </div>
   <div class="btns" style="margin-top:32px"><a class="btn solid" href="/weg-zum-haus">Ihr Weg zum Haus ${arr}</a><a class="btn" href="/kontakt" data-want="Erstgespräch">Hausbau-Check starten</a></div>
 </div></section>`}
-const BSTEPS=[['Fundament & Bodenplatte','Keller oder Bodenplatte werden exakt nach unserem CAD-Werkplan vorbereitet – als präzise Basis für die Holzmontage.'],['Vorgefertigte Außenwände','Die Holzrahmenwände treffen fertig gedämmt, mit Fenstern, Leerrohren und Putzgrund direkt aus Moosdorf ein.'],['Geschoßdecke','Die vorgefertigte Holzdecke wird millimetergenau aufgelegt – sauber, leise und ohne wochenlange Trocknungszeit.'],['Obergeschoß & Dachstuhl','Kniestock, Giebel und gedämmte Dachelemente schließen die Gebäudehülle in kürzester Zeit regendicht ab.'],['Dacheindeckung & Technik','Dachdeckung, Spenglerarbeiten und Anschlüsse erfolgen nahtlos – auf Wunsch direkt mit vorbereiteter Photovoltaik.'],['Schlüsselfertige Übergabe','Innenausbau, Wärmepumpe, Böden und Feinmontage schließen den Bau ab. Ihr neues Zuhause ist bezugsfertig.']];
+const BSTEPS=[['Fundament','Keller oder Bodenplatte werden exakt nach unserem CAD-Werkplan vorbereitet – als präzise Basis für die Holzmontage.'],['Wandelemente','Die Holzrahmenwände treffen fertig gedämmt, mit Fenstern, Leerrohren und Putzgrund direkt aus Moosdorf ein.'],['Geschoßdecke','Die vorgefertigte Holzdecke wird millimetergenau aufgelegt – sauber, leise und ohne wochenlange Trocknungszeit.'],['Dach & OG','Kniestock, Giebel und gedämmte Dachelemente schließen die Gebäudehülle in kürzester Zeit regendicht ab.'],['Eindeckung','Dachdeckung, Spenglerarbeiten und Anschlüsse erfolgen nahtlos – auf Wunsch direkt mit vorbereiteter Photovoltaik.'],['Übergabe','Innenausbau, Wärmepumpe, Böden und Feinmontage schließen den Bau ab. Ihr neues Zuhause ist bezugsfertig.']];
 const BT=[0,6,35,45.4,73,80.5,91.5];
 function buildSection(){return `<section class="build" id="bauablauf"><div class="wrap">
   <div class="b3-head"><div><span class="eyebrow">Interaktive 3D-Montage</span><h2>Vom Element zum Haus –<br>in sechs Schritten.</h2></div><p class="lead mute">In Furkern vorgefertigt, auf der Baustelle vom Kran gesetzt: Verfolgen Sie jeden Montageschritt im 3D-Modell, drehen Sie die Ansicht frei oder springen Sie direkt zu einer Phase.</p></div>
@@ -2242,7 +2242,7 @@ let lbX=0;lb.addEventListener('touchstart',e=>{lbX=e.touches[0].clientX},{passiv
 /* ---------- PAGE INIT ---------- */
 function init(){
   // reveal
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.02,rootMargin:'0px 0px 100px 0px'});
   $$('.reveal').forEach(el=>io.observe(el));cleanup.push(()=>io.disconnect());
   initB();
   // Hausbau-Check
