@@ -846,3 +846,24 @@ main.datenschutz .section {
   opacity: 1 !important;
   transform: none !important;
 }
+
+/* Hausbau-Check: ausgeblendete Schritte wirklich verstecken (behebt 1.100px-Leerraum links im CTA!) */
+.check fieldset[hidden] {
+  display: none !important;
+}
+
+/* 3D-Viewer Hinweis-Badge: klarer Kontrast über Rasenfläche */
+.viewer .hint {
+  background: rgba(14, 21, 16, .74) !important;
+  backdrop-filter: blur(8px);
+  color: #f4f1ea !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+}
+
+/* Unterseiten-Hero (.phero): sofort ruhig & vollflächig ohne 1s-Inset-Sprung */
+.phero img,
+.phero video {
+  animation: none !important;
+  clip-path: none !important;
+}
